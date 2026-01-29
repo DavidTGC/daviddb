@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRM Pro</title>
+    <title>DB David</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link href="{{ asset('css/custom.css') }}" rel="stylesheet">
@@ -34,7 +34,15 @@
         <div id="page-content-wrapper">
             <nav class="navbar navbar-light bg-white mb-4 shadow-sm rounded">
                 <div class="container-fluid">
-                    <span class="navbar-text ms-auto"><i class="bi bi-person-circle me-1"></i> David</span>
+                    <div class="navbar-text ms-auto d-flex align-items-center gap-3">
+                        <span><i class="bi bi-person-circle me-1"></i> David</span>
+                        <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Cerrar sesión">
+                                <i class="bi bi-box-arrow-right me-1"></i>Salir
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </nav>
             <div class="container-fluid px-4">
