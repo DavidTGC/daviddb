@@ -29,5 +29,14 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
             'password' => Hash::make('password'),
         ]);
+
+        // Ejecutar seeders de The Witcher 3
+        $this->call([
+            CategoriasSeeder::class,
+            ProductosSeeder::class,
+            ProveedoresSeeder::class,
+            EmpleadosSeeder::class,
+            ClientesSeeder::class,
+        ]);
     }
 }
