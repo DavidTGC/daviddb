@@ -16,19 +16,26 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Ejecutar seeder de roles y permisos primero
+        $this->call([
+            RolesAndPermissionsSeeder::class,
+        ]);
+
         // Usuario de administrador
-        User::factory()->create([
+        $admin = User::factory()->create([
             'name' => 'Admin',
             'email' => 'admin@example.com',
             'password' => Hash::make('password'),
         ]);
+        $admin->assignRole('Admin');
 
         // Usuario de prueba
-        User::factory()->create([
+        $usuario = User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
             'password' => Hash::make('password'),
         ]);
+        $usuario->assignRole('Usuario');
 
         // Ejecutar seeders de The Witcher 3
         $this->call([

@@ -22,12 +22,31 @@
 - 📂 **Categorías** - Clasificación y organización de productos
 - 🔐 **Sistema de Autenticación** - Login seguro con protección de datos
 
+### 🚀 Nuevas Características - Segunda Entrega
+
+- ✨ **Sistema de Roles y Permisos** - Control granular de acceso (Admin vs Usuario)
+- 📄 **DataTables Interactivos** - Búsqueda en tiempo real y ordenamiento
+- 📑 **Paginación** - 10 registros por página para mejor rendimiento
+- 🖼️ **Subida de Imágenes** - Fotos de clientes y productos
+- 📎 **Gestión de Archivos PDF** - Documentos y especificaciones de productos
+- 💪 **Controles de Permiso en Vistas** - Solo usuarios autorizados ven botones de acción
+- ✅ **Validación Mejorada** - Validaciones en cliente y servidor
+
+### 🔧 Correcciones - Tercera Entrega
+
+- 🐛 **Sistema de Permisos Completamente Funcional** - Corregidas políticas y verificaciones
+- ✅ **Autenticación Robusta** - Clase Controller base correctamente configurada
+- 🔐 **Protección de Rutas** - Control granular en controladores de Productos y Clientes
+- 🗄️ **Base de Datos Optimizada** - Todas las tablas de permisos creadas correctamente
+
 ### 🎨 Características Técnicas
 
 - Interfaz moderna con colores pastel eléctricos (morado y azul)
 - Tipografía futurista con Google Fonts (Inter y Space Mono)
 - Diseño responsive (Mobile, Tablet, Desktop)
 - Grid layout dinámico y adaptativo
+- DataTables con tema Bootstrap 5 personalizado
+- Sistema de roles usando Spatie Permission
 - Animaciones suaves y transiciones
 - CRUD completo para todas las entidades
 
@@ -215,13 +234,37 @@ CRM-Laravel-main/
 ├── 📁 public/
 │   ├── index.php                 # Punto de entrada
 │   ├── css/custom.css            # Estilos compilados
+│   ├── uploads/                  # Folder de archivos subidos
+│   │   ├── clientes/             # Fotos de clientes
+│   │   ├── productos/            # Imágenes de productos
+│   │   └── documentos/           # PDFs de productos
 │   └── img/                      # Imágenes y logos
+│
+├── 📄 SEGUNDA_ENTREGA.md         # Documentación nueva (v2)
+├── 📄 CONFIGURACION.md           # Guía de setup
+├── 📄 EJEMPLOS_CODIGO.md         # Templates para extender
+└── 📄 RESUMEN_CAMBIOS.md         # Resumen de implementación
 │
 ├── .env                          # Variables de entorno
 ├── artisan                       # CLI de Laravel
 ├── composer.json                 # Dependencias PHP
 └── package.json                  # Dependencias Node.js
 ```
+
+---
+
+## � Documentación - Segunda Entrega
+
+La segunda entrega incluye 4 documentos adicionales con información detallada:
+
+| Documento | Contenido |
+|-----------|----------|
+| **[SEGUNDA_ENTREGA.md](SEGUNDA_ENTREGA.md)** | Manual completo de todas las características nuevas (roles, permisos, DataTables, imágenes, PDF) |
+| **[CONFIGURACION.md](CONFIGURACION.md)** | Guía paso a paso: desde MySQL hasta `npm run build` |
+| **[EJEMPLOS_CODIGO.md](EJEMPLOS_CODIGO.md)** | Templates de código para aplicar cambios a Proveedor, Empleado, Categoría |
+| **[RESUMEN_CAMBIOS.md](RESUMEN_CAMBIOS.md)** | Checklist visual de todo lo implementado |
+
+**👉 Comienza por [CONFIGURACION.md](CONFIGURACION.md) si es tu primera vez**
 
 ---
 
@@ -233,15 +276,21 @@ CRM-Laravel-main/
 - Tarjetas interactivas con diseño masonry
 
 ### 👥 Clientes
-- Listar, crear, editar y eliminar clientes
+- Listar, crear, editar y eliminar clientes (con control de permisos)
 - Información de contacto completa
-- Historial de transacciones
+- 🆕 Subida de fotos de cliente
+- 🆕 DataTables con búsqueda en tiempo real
+- 🆕 Paginación de 10 registros por página
 
 ### 📦 Productos
 - Catálogo completo de productos
 - Control de stock y precios
 - Asociación con categorías
 - Búsqueda y filtrado
+- 🆕 Subida de imagen del producto
+- 🆕 Subida de PDF con especificaciones
+- 🆕 DataTables con búsqueda en tiempo real
+- 🆕 Paginación de 10 registros por página
 
 ### 🚚 Proveedores
 - Base de datos de proveedores
@@ -259,6 +308,101 @@ CRM-Laravel-main/
 - Clasificación de productos
 - Gestión jerárquica
 - Búsqueda optimizada
+
+---
+
+## 🔧 Últimos Cambios - Correcciones de Permisos (Tercera Entrega)
+
+### ✅ Problemas Resueltos (16 de Febrero de 2026)
+
+Se han identificado y corregido varios problemas relacionados con el sistema de permisos y autenticación:
+
+#### 1. **Clase Controller Base Incompleta**
+- **Problema:** La clase `App\Http\Controllers\Controller` no heredaba de la clase base de Laravel
+- **Solución:** Actualizada para heredar de `Illuminate\Routing\Controller` y usar los traits `AuthorizesRequests` y `ValidatesRequests`
+- **Archivo:** `app/Http/Controllers/Controller.php`
+
+#### 2. **Permisos No Configurados en Base de Datos**
+- **Problema:** Las tablas de permisos no se habían creado al instalar la aplicación
+- **Solución:** Ejecutadas todas las migraciones incluyendo `create_permission_tables`
+- **Comando:** `php artisan migrate:fresh --seed`
+
+#### 3. **Políticas de Acceso Deshabilitadas**
+- **Problema:** Las políticas de `ProductoPolicy` y `ClientePolicy` devolvían `false` en todos los métodos
+- **Solución:** Actualizadas las políticas para verificar correctamente los permisos del usuario
+- **Archivos:** 
+  - `app/Policies/ProductoPolicy.php`
+  - `app/Policies/ClientePolicy.php`
+
+#### 4. **Verificación de Permisos en Controladores**
+- **Problema:** Los controladores intentaban verificar permisos que no existían en la base de datos
+- **Solución:** Cambio a verificación directa de permisos existentes: `ver_productos`, `crear_productos`, `editar_productos`, `eliminar_productos` (igual para clientes)
+- **Archivos:**
+  - `app/Http/Controllers/ProductoController.php`
+  - `app/Http/Controllers/ClienteController.php`
+
+### 📋 Cambios Técnicos Realizados
+
+```php
+// ANTES (Incorrecto)
+$this->authorize('viewAny', Producto::class);
+
+// DESPUÉS (Correcto)
+auth()->user()->hasPermissionTo('ver_productos') || abort(403);
+```
+
+### 🚀 Pasos de Actualización
+
+Si ya tenías una versión anterior, sigue estos pasos:
+
+```bash
+# 1. Actualizar los archivos del proyecto
+# (Copiar los cambios desde el repositorio)
+
+# 2. Limpiar caché
+php artisan cache:clear
+php artisan config:clear
+php artisan view:clear
+
+# 3. Restaurar base de datos con nuevos permisos
+php artisan migrate:fresh --seed
+
+# 4. Reiniciar servidor
+php artisan serve
+```
+
+### ✨ Funcionalidades Verificadas
+
+Después de estos cambios, confirma que funcionan correctamente:
+
+- ✅ **Autenticación:** Login con `admin@example.com` / `password`
+- ✅ **Módulo Productos:** Acceso a listar, crear, editar y eliminar
+- ✅ **Módulo Clientes:** Acceso a listar, crear, editar y eliminar
+- ✅ **Módulo Proveedores:** Funcionando correctamente
+- ✅ **Módulo Empleados:** Funcionando correctamente
+- ✅ **Módulo Categorías:** Funcionando correctamente
+- ✅ **Control de Permisos:** Solo usuarios autorizados ven opciones de CRUD
+
+### 🔐 Permisos Disponibles
+
+El sistema ahora cuenta con los siguientes permisos tanto para el rol **Admin** como para **Usuario**:
+
+**Para Clientes:**
+- `crear_clientes` - Crear nuevos clientes
+- `ver_clientes` - Ver listado de clientes
+- `editar_clientes` - Editar información de cliente
+- `eliminar_clientes` - Eliminar clientes
+
+**Para Productos:**
+- `crear_productos` - Crear nuevos productos
+- `ver_productos` - Ver catálogo de productos
+- `editar_productos` - Editar productos
+- `eliminar_productos` - Eliminar productos
+
+**Para otras entidades:**
+- `crear_proveedores`, `ver_proveedores`, `editar_proveedores`, `eliminar_proveedores`
+- `crear_empleados`, `ver_empleados`, `editar_empleados`, `eliminar_empleados`
+- `crear_categorias`, `ver_categorias`, `editar_categorias`, `eliminar_categorias`
 
 ---
 
@@ -325,6 +469,32 @@ php artisan make:controller NombreControlador # Crear controlador
 ---
 
 ## ❓ Solución de Problemas
+
+### ❌ Error: "There is no permission named `viewAny`"
+Este error significa que la verificación de permisos no fue configurada correctamente.
+```bash
+# Asegúrate de tener la base de datos actualizada
+php artisan migrate:fresh --seed
+
+# Agrega estos comandos si persiste
+php artisan cache:clear
+php artisan config:clear
+```
+
+### ❌ Error: "Call to undefined method middleware()"
+La clase `Controller` no se configuró correctamente. Asegúrate de que herede de `Illuminate\Routing\Controller`:
+```php
+// En app/Http/Controllers/Controller.php
+class Controller extends BaseController {
+    use AuthorizesRequests, ValidatesRequests;
+}
+```
+
+### ❌ Error: "SQLSTATE[42S02]: Base table or view not found"
+Las tablas de permisos no se crearon. Ejecuta:
+```bash
+php artisan migrate:fresh --seed
+```
 
 ### ❌ Error: "vendor/autoload.php not found"
 ```bash
@@ -401,10 +571,38 @@ chmod -R 775 bootstrap/cache/
 
 - **Nombre:** DB David
 - **Tipo:** CRM (Customer Relationship Management)
-- **Versión:** 1.0.0
+- **Versión:** 2.1.0 (Tercera Entrega - Correcciones de Permisos)
 - **Licencia:** MIT
 - **Autor:** Equipo de Desarrollo
-- **Última actualización:** 29 de enero de 2026
+- **Última actualización:** 16 de febrero de 2026
+
+---
+
+## 📚 Documentación Adicional (Segunda Entrega y Posteriores)
+
+Para aprovechar todas las características nuevas, consulta estos documentos:
+
+| Documento | Propósito | Tiempo |
+|-----------|------------|--------|
+| **[INDICE.md](INDICE.md)** | 📍 Punto de inicio - Elige qué leer | 2 min |
+| **[INICIO_RAPIDO.md](INICIO_RAPIDO.md)** | ⚡ Comandos para que funcione | 5 min |
+| **[CONFIGURACION.md](CONFIGURACION.md)** | ⚙️ Setup detallado | 20 min |
+| **[SEGUNDA_ENTREGA.md](SEGUNDA_ENTREGA.md)** | 📖 Manual completo de v2 | 30 min |
+| **[EJEMPLOS_CODIGO.md](EJEMPLOS_CODIGO.md)** | 💻 Templates para extender | 20 min |
+| **[RESUMEN_CAMBIOS.md](RESUMEN_CAMBIOS.md)** | 📊 Checklist exhaustivo | 15 min |
+| **[VERIFICACION.md](VERIFICACION.md)** | ✅ Validación completa | 20 min |
+| **[ARQUITECTURA.md](ARQUITECTURA.md)** | 🗺️ Diagramas visuales | 10 min |
+| **[RESUMEN_FINAL.md](RESUMEN_FINAL.md)** | 🎓 Resumen ejecutivo | 5 min |
+
+### 🎯 Recomendación de Lectura
+
+**Si tienes poco tiempo:** [INICIO_RAPIDO.md](INICIO_RAPIDO.md)
+
+**Si es tu primera vez:** [INDICE.md](INDICE.md) → [CONFIGURACION.md](CONFIGURACION.md)
+
+**Si quieres aprender todo:** [SEGUNDA_ENTREGA.md](SEGUNDA_ENTREGA.md)
+
+**Si necesitas ejemplos:** [EJEMPLOS_CODIGO.md](EJEMPLOS_CODIGO.md)
 
 ---
 
